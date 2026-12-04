@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const SponsorCTA = () => {
   return (
@@ -27,9 +28,9 @@ const SponsorCTA = () => {
               Become A Sponsor
             </h2>
 
-            <button className="bg-[#A50C0C] text-white text-2xl px-14 py-5 rounded-3xl hover:scale-105 transition duration-300">
+            <Link to="/contact" className="inline-block bg-[#A50C0C] text-white text-2xl px-14 py-5 rounded-3xl hover:scale-105 transition duration-300">
               Contact Us
-            </button>
+            </Link>
           </motion.div>
 
           {/* Map Card */}

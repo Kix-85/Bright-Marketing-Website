@@ -43,18 +43,27 @@ const projects = [
   },
 ];
 
-export default function ProjectsGrid() {
+export default function ProjectsGrid({ activeCategory = "All Projects" }) {
+  const categoryMap = {
+    "Media Production": "Media",
+    "Web Development": "Development",
+    "Business Development": "Business",
+  };
+  const visibleProjects = activeCategory === "All Projects"
+    ? projects
+    : projects.filter((project) => project.category === (categoryMap[activeCategory] || activeCategory));
+
   return (
     <section className="bg-[#04162D] py-20">
         
       <div className="max-w-7xl mx-auto px-6">
         
         <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[220px] gap-6">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <div
               key={project.id}
               className={`
-                relative overflow-hidden rounded-3xl group cursor-pointer
+                relative overflow-hidden rounded-3xl group
 
                 ${project.size === "large" ? "md:col-span-2 md:row-span-2" : ""}
                 ${project.size === "wide" ? "md:col-span-2" : ""}

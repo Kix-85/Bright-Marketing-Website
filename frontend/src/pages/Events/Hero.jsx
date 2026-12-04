@@ -47,14 +47,15 @@ const EventsHero = () => {
             people and business.
           </p>
 
-          <button
-            className="mt-12 px-12 py-5 rounded-xl text-white text-2xl transition-all duration-300 hover:scale-105"
+          <a
+            href="#event-listing"
+            className="inline-block mt-12 px-12 py-5 rounded-xl text-white text-2xl transition-all duration-300 hover:scale-105"
             style={{
               backgroundColor: "#A50C0C",
             }}
           >
             Explore Events
-          </button>
+          </a>
         </motion.div>
       </div>
     </section>

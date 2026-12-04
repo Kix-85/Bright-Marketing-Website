@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   MapPin,
@@ -28,8 +29,14 @@ const events = Array(4).fill({
 });
 
 const EventsListing = () => {
+  const [activeFilter, setActiveFilter] = useState("All Events");
+  const visibleEvents = activeFilter === "All Events"
+    ? events
+    : events.filter((event) => event.category === (activeFilter === "Upcoming Events" ? "Upcoming" : "Past"));
+
   return (
     <section
+      id="event-listing"
       className="min-h-screen pb-24"
       style={{
         background:
@@ -41,21 +48,21 @@ const EventsListing = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="flex flex-wrap items-center justify-between py-6 gap-4">
             <div className="flex flex-wrap gap-5">
-              <button className="bg-[#A50C0C] text-white px-8 py-3 rounded-2xl">
+              <button type="button" aria-pressed={activeFilter === "All Events"} onClick={() => setActiveFilter("All Events")} className={`${activeFilter === "All Events" ? "bg-[#A50C0C]" : "bg-transparent"} text-white px-8 py-3 rounded-2xl`}>
                 All Events
               </button>
 
-              <button className="text-white px-6 py-3">
+              <button type="button" aria-pressed={activeFilter === "Upcoming Events"} onClick={() => setActiveFilter("Upcoming Events")} className={`${activeFilter === "Upcoming Events" ? "bg-[#A50C0C]" : "bg-transparent"} text-white px-6 py-3 rounded-2xl`}>
                 Upcoming Events
               </button>
 
-              <button className="text-white px-6 py-3">
+              <button type="button" aria-pressed={activeFilter === "Past Events"} onClick={() => setActiveFilter("Past Events")} className={`${activeFilter === "Past Events" ? "bg-[#A50C0C]" : "bg-transparent"} text-white px-6 py-3 rounded-2xl`}>
                 Past Events
               </button>
             </div>
 
-            <button className="flex items-center gap-2 text-white">
-              Filter
+            <button type="button" onClick={() => setActiveFilter("All Events")} className="flex items-center gap-2 text-white" aria-label="Reset event filters">
+              Reset Filter
               <SlidersHorizontal
                 size={18}
                 className="text-[#A50C0C]"
@@ -67,7 +74,7 @@ const EventsListing = () => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14">
         {/* Featured Event */}
-        <motion.div
+        {activeFilter !== "Past Events" && <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -129,11 +136,11 @@ const EventsListing = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </motion.div>}
 
         {/* Events Grid */}
         <div className="grid md:grid-cols-2 gap-8">
-          {events.map((event, index) => (
+          {visibleEvents.map((event, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 60 }}
@@ -143,7 +150,7 @@ const EventsListing = () => {
                 duration: 0.7,
                 delay: index * 0.1,
               }}
-              className="grid grid-cols-[1fr_180px] overflow-hidden rounded-3xl bg-[#021325]/95"
+              className="grid grid-cols-1 sm:grid-cols-[1fr_180px] overflow-hidden rounded-3xl bg-[#021325]/95"
             >
               {/* Image */}
               <div className="relative">
@@ -170,13 +177,11 @@ const EventsListing = () => {
               {/* Details */}
               <div className="p-6">
                 <Link
-                to="/events/event-details"
-                className="flex items-center gap-2 text-white mb-8 hover:text-[#A50C0C] transition"
+                  to="/events/event-details"
+                  className="flex items-center gap-2 text-white mb-8 hover:text-[#A50C0C] transition"
                 >
-                   <button className="flex items-center gap-2 text-white mb-8 hover:text-[#A50C0C] transition">
                   View Details
                   <ArrowRight size={18} />
-                </button>
                 </Link>
                 <div className="space-y-6">
                   <div>
@@ -216,6 +221,9 @@ const EventsListing = () => {
             </motion.div>
           ))}
         </div>
+        {visibleEvents.length === 0 && (
+          <p className="text-center text-gray-300 py-12">No past events are currently listed.</p>
+        )}
       </div>
     </section>
   );

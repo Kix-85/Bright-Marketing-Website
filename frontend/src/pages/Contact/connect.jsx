@@ -33,34 +33,30 @@ const ConnectSection = () => {
               Stay Inspired.
             </h2>
 
-            <div className="flex gap-4 flex-wrap">
-             <a
-                href="#"
+            <div className="flex gap-4 flex-wrap" aria-label="Social profiles">
+             <span aria-hidden="true"
                 className="w-16 h-16 rounded-full bg-[#1B2E45] flex items-center justify-center text-white hover:bg-[#A50C0C] transition-all duration-300"
               >
                 <FaInstagram size={24} />
-              </a> 
+              </span>
 
-              <a
-                href="#"
+              <span aria-hidden="true"
                 className="w-16 h-16 rounded-full bg-[#1B2E45] flex items-center justify-center text-white hover:bg-[#A50C0C] transition-all duration-300"
               >
                 <FaBehance size={24} />
-              </a>
+              </span>
 
-              <a
-                href="#"
+              <span aria-hidden="true"
                 className="w-16 h-16 rounded-full bg-[#1B2E45] flex items-center justify-center text-white hover:bg-[#A50C0C] transition-all duration-300"
               >
                 <FaTiktok size={24} />
-              </a>
+              </span>
 
-               <a
-                href="#"
+               <span aria-hidden="true"
                 className="w-16 h-16 rounded-full bg-[#1B2E45] flex items-center justify-center text-white hover:bg-[#A50C0C] transition-all duration-300"
               >
                 <FaLinkedin size={24} />
-              </a> 
+              </span>
             </div>
           </motion.div>
 

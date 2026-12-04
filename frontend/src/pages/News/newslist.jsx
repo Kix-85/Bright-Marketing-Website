@@ -11,21 +11,24 @@ const News = () => {
     try {
       const data = await getTopNews();
       setArticles(data);
-    } catch (error) {
-      console.error(error);
+    } catch {
+      setArticles([]);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadNews();
+    const initialLoad = setTimeout(() => void loadNews(), 0);
 
     const interval = setInterval(() => {
       loadNews();
     }, 300000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialLoad);
+      clearInterval(interval);
+    };
   }, []);
 
   if (loading)

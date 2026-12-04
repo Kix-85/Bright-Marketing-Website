@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const CTASection = () => {
   return (
@@ -23,11 +24,9 @@ const CTASection = () => {
               </h2>
             </div>
 
-            <button
-              className="bg-[#A50C0C] text-white text-2xl px-12 py-5 rounded-[24px] hover:scale-105 transition duration-300 whitespace-nowrap"
-            >
+            <Link to="/contact" className="bg-[#A50C0C] text-white text-2xl px-12 py-5 rounded-[24px] hover:scale-105 transition duration-300 whitespace-nowrap">
               Start Your Project
-            </button>
+            </Link>
           </div>
         </motion.div>
 

@@ -7,6 +7,7 @@ const categories = [
 "Business",
 "Technology",
 "Middle East",
+  "My News",
 ];
 
 const NewsCategories = ({
@@ -16,7 +17,9 @@ onCategoryChange,
 return ( <div className="flex flex-wrap gap-3">
 {categories.map((category) => (
 <button
+type="button"
 key={category}
+aria-pressed={activeCategory === category}
 onClick={() =>
 onCategoryChange(category)
 }

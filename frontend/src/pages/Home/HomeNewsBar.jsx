@@ -1,21 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import BreakingNewsBar from "../News/components/NewsBar";
 
 const HomeBreakingNewsBar = () => {
-  const [articles, setArticles] = useState([]);
-
-  useEffect(() => {
-    const politicsNews =
-      localStorage.getItem(
-        "bright-news-Politics"
-      );
-
-    if (politicsNews) {
-      setArticles(
-        JSON.parse(politicsNews)
-      );
+  const [articles] = useState(() => {
+    try {
+      const cached = localStorage.getItem("bright-news-Politics");
+      const parsed = cached ? JSON.parse(cached) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
     }
-  }, []);
+  });
 
   return (
     <BreakingNewsBar articles={articles} />

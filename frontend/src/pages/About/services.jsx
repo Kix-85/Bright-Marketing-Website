@@ -81,7 +81,7 @@ const ServicesSection = () => {
                 duration: 0.8,
                 delay: index * 0.1,
               }}
-              className="relative overflow-hidden h-[240px] group cursor-pointer"
+              className="relative overflow-hidden h-[240px] group"
             >
               {/* Background Image */}
               <img

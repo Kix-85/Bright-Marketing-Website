@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function ProjectsCTA() {
   return (
@@ -20,10 +21,10 @@ export default function ProjectsCTA() {
               ready to help turn your vision into results.
             </p>
 
-            <button className="mt-10 bg-white text-[#D20A11] px-8 py-4 rounded-2xl font-semibold flex items-center gap-3 hover:scale-105 transition">
+            <Link to="/contact" className="mt-10 bg-white text-[#D20A11] px-8 py-4 rounded-2xl font-semibold flex items-center gap-3 hover:scale-105 transition">
               Start A Project
               <ArrowRight size={18} />
-            </button>
+            </Link>
           </div>
 
           <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-white/10" />

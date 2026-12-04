@@ -53,7 +53,7 @@ const LatestProjects = () => {
                 duration: 0.8,
                 delay: index * 0.2,
               }}
-              className="relative overflow-hidden group cursor-pointer"
+              className="relative overflow-hidden group"
             >
               <img
                 src={project.image}
@@ -88,12 +88,8 @@ const LatestProjects = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex justify-center mt-10"
         >
-          <Link to="/projects">
-          <button
-            className="px-12 py-4 rounded-2xl text-white text-2xl border border-[#A50C0C] hover:bg-[#A50C0C] transition-all duration-300"
-          >
+          <Link to="/projects" className="px-12 py-4 rounded-2xl text-white text-2xl border border-[#A50C0C] hover:bg-[#A50C0C] transition-all duration-300">
             View All Projects
-          </button>
           </Link>
         </motion.div>
       </div>

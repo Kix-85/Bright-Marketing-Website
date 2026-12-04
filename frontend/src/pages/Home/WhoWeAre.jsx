@@ -35,13 +35,8 @@ const WhoWeAre = () => {
               marketing to turn ideas into impactful experiences.
             </p>
 
-<Link to="/about">
-            <button
-              className="mt-12 px-18 py-4 rounded-xl text-white text-xl transition-all duration-300 hover:scale-105"
-              style={{ backgroundColor: "#A50C0C" }}
-            >
+            <Link to="/about" className="inline-block mt-12 px-18 py-4 rounded-xl text-white text-xl transition-all duration-300 hover:scale-105" style={{ backgroundColor: "#A50C0C" }}>
               About Us
-            </button>
             </Link>
           </motion.div>
 

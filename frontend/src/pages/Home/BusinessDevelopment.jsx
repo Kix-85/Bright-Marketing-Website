@@ -228,11 +228,9 @@ export default function BusinessDevelopment() {
             Let’s create a growth strategy tailored to your goals and turn
             potential opportunities into measurable success.
           </p>
-<Link to="/contact">
-          <button className="inline-flex items-center gap-2 bg-[#A50C0C] text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-[#A50C0C] text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
             Book a Consultation
             <ArrowRight size={18} />
-          </button>
           </Link>
         </motion.div>
       </motion.div>

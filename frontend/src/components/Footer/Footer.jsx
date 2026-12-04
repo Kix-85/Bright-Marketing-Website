@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   FaFacebookF,
   FaInstagram,
@@ -17,12 +18,12 @@ const Footer = () => {
   ];
 
   const links = [
-    "Home",
-    "About",
-    "Projects",
-    "Events",
-    "News",
-    "Contact",
+    { title: "Home", path: "/" },
+    { title: "About", path: "/about" },
+    { title: "Projects", path: "/projects" },
+    { title: "Events", path: "/events" },
+    { title: "News", path: "/news" },
+    { title: "Contact", path: "/contact" },
   ];
 
   return (
@@ -56,34 +57,34 @@ const Footer = () => {
             </p>
 
             {/* Social Icons */}
-            <div className="flex gap-4 mt-8">
-              <a
-                href="#"
+            <div className="flex gap-4 mt-8" role="group" aria-label="Social profiles">
+              <span
+                aria-hidden="true"
                 className="w-11 h-11 rounded-full border border-[#A50C0C] flex items-center justify-center text-white hover:bg-[#A50C0C] transition"
               >
                 <FaFacebookF />
-              </a>
+              </span>
 
-              <a
-                href="#"
+              <span
+                aria-hidden="true"
                 className="w-11 h-11 rounded-full border border-[#A50C0C] flex items-center justify-center text-white hover:bg-[#A50C0C] transition"
               >
                 <FaInstagram />
-              </a>
+              </span>
 
-              <a
-                href="#"
+              <span
+                aria-hidden="true"
                 className="w-11 h-11 rounded-full border border-[#A50C0C] flex items-center justify-center text-white hover:bg-[#A50C0C] transition"
               >
                 <FaLinkedinIn />
-              </a>
+              </span>
 
-              <a
-                href="#"
+              <span
+                aria-hidden="true"
                 className="w-11 h-11 rounded-full border border-[#A50C0C] flex items-center justify-center text-white hover:bg-[#A50C0C] transition"
               >
                 <FaTiktok />
-              </a>
+              </span>
             </div>
           </motion.div>
 
@@ -128,14 +129,14 @@ const Footer = () => {
 
             <ul className="space-y-5">
               {links.map((link) => (
-                <li key={link}>
-                  <a
-                    href="#"
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
                     className="text-gray-200 text-lg flex items-center gap-3 hover:text-white transition"
                   >
                     <span className="text-[#A50C0C] text-2xl">•</span>
-                    {link}
-                  </a>
+                    {link.title}
+                  </Link>
                 </li>
               ))}
             </ul>

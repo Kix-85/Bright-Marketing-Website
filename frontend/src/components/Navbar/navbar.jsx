@@ -63,6 +63,9 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           className="text-white lg:hidden "
         >
          <BsList size={30} />
@@ -72,6 +75,7 @@ export default function Navbar() {
      <AnimatePresence>
   {isOpen && (
     <motion.div
+      id="mobile-navigation"
       initial={{ height: 0, opacity: 0 }}
       animate={{ height: "auto", opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}

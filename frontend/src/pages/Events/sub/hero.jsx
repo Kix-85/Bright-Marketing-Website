@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   MapPin,
   CalendarDays,
@@ -80,14 +81,15 @@ const EventDetailsHero = () => {
               </div>
 
               {/* Button */}
-              <button
+              <Link
+                to="/contact"
                 className="mt-12 px-12 py-5 rounded-3xl text-white text-2xl transition-all duration-300 hover:scale-105"
                 style={{
                   backgroundColor: "#A50C0C",
                 }}
               >
                 Book Your Ticket
-              </button>
+              </Link>
             </div>
           </div>
         </motion.div>

@@ -25,7 +25,7 @@ const extractImage = (html) => {
 
   return match
     ? match[1]
-    : "/placeholder-news.jpg";
+    : "/bgn.jpg";
 };
 
 export const getNewsByCategory =
@@ -43,11 +43,6 @@ export const getNewsByCategory =
 
       const data =
         await response.json();
-
-      console.log(
-        "CNN DATA:",
-        data
-      );
 
       return (
         data.items?.map(
@@ -82,8 +77,7 @@ export const getNewsByCategory =
           })
         ) || []
       );
-    } catch (error) {
-      console.error(error);
+    } catch {
       return [];
     }
   };

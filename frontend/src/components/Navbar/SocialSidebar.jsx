@@ -2,39 +2,35 @@ export default function SocialSidebar() {
   return (
     <div className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 xl:flex">
       <div className="flex flex-col items-center gap-8 text-sm text-white">
-        <a
-          href="#"
+        <span
           className="rotate-[-90deg] whitespace-nowrap transition hover:text-[#FF2E0F]"
         >
           Whatsapp
-        </a>
+        </span>
 
         <div className="h-6 w-[2px] bg-[#FF2E0F]" />
 
-        <a
-          href="#"
+        <span
           className="rotate-[-90deg] whitespace-nowrap transition hover:text-[#FF2E0F]"
         >
           Instagram
-        </a>
+        </span>
 
         <div className="h-6 w-[2px] bg-[#FF2E0F]" />
 
-        <a
-          href="#"
+        <span
           className="rotate-[-90deg] whitespace-nowrap transition hover:text-[#FF2E0F]"
         >
           Facebook
-        </a>
+        </span>
 
         <div className="h-6 w-[2px] bg-[#FF2E0F]" />
 
-        <a
-          href="#"
+        <span
           className="rotate-[-90deg] whitespace-nowrap transition hover:text-[#FF2E0F]"
         >
           LinkedIn
-        </a>
+        </span>
       </div>
     </div>
   );

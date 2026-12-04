@@ -46,15 +46,8 @@ const AboutHero = () => {
               focused on building impactful digital experiences
               through strategy, storytelling, and visual creativity.
             </p>
-<Link to="/projects">
-            <button
-              className="mt-10 px-10 py-4 rounded-xl text-white text-2xl transition-all duration-300 hover:scale-105"
-              style={{
-                backgroundColor: "#A50C0C",
-              }}
-            >
+            <Link to="/projects" className="inline-block mt-10 px-10 py-4 rounded-xl text-white text-2xl transition-all duration-300 hover:scale-105" style={{ backgroundColor: "#A50C0C" }}>
               Explore Our Work
-            </button>
             </Link>
           </motion.div>
 

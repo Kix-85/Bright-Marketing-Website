@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-import Navbar from "@/components/Navbar/navbar";
-import SocialSidebar from "@/components/Navbar/SocialSidebar";
 import Footer from "@/components/Footer/Footer";
 import ProjectsGrid from "./ProjectsGrid";
 import Hero from "./Hero";
@@ -16,11 +14,13 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
-      <SocialSidebar />
 
       <Hero />
 
+      <ProjectsFilter
+        activeCategory={activeCategory}
+        setActiveCategory={setActiveCategory}
+      />
       <ProjectsGrid activeCategory={activeCategory} />
       <ProjectProcess />
       <ClientLogos />

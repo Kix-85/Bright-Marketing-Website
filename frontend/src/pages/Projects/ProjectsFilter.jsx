@@ -36,8 +36,13 @@ export default function ProjectsFilter({
             ))}
           </div>
 
-          <button className="hidden md:flex items-center gap-3 text-white hover:text-[#D20A11] transition">
-            <span className="text-lg">Filter</span>
+          <button
+            type="button"
+            onClick={() => setActiveCategory("All Projects")}
+            className="hidden md:flex items-center gap-3 text-white hover:text-[#D20A11] transition"
+            aria-label="Reset project filters"
+          >
+            <span className="text-lg">Reset Filter</span>
             <Funnel size={18} />
           </button>
         </div>

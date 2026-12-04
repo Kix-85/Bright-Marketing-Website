@@ -68,40 +68,12 @@ export default function Hero() {
             }}
             className="flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <Link to="/contact">
-            <button
-              className="
-                rounded-xl
-                bg-[#A50C0C]
-                px-8
-                py-4
-                text-lg
-                text-white
-                transition
-                hover:scale-105
-              "
-            >
+            <Link to="/contact" className="rounded-xl bg-[#A50C0C] px-8 py-4 text-lg text-white transition hover:scale-105">
               Start Your Project
-            </button>
             </Link>
 
-<Link to="/about">
-            <button
-              className="
-                rounded-xl
-                border
-                border-[#A50C0C]
-                bg-transparent
-                px-8
-                py-4
-                text-lg
-                text-white
-                transition
-                hover:bg-[#A50C0C]
-              "
-            >
+            <Link to="/about" className="rounded-xl border border-[#A50C0C] bg-transparent px-8 py-4 text-lg text-white transition hover:bg-[#A50C0C]">
               See Our Services
-            </button>
             </Link>
           </motion.div>
         </div>
