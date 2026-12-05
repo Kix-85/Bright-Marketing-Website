@@ -3,6 +3,34 @@ import { prisma } from "./_lib/db.js";
 const firstValue = (value) => Array.isArray(value) ? value[0] : value;
 const REFRESH_MS = 30 * 60 * 1000; // GNews data is renewed every 30 minutes.
 
+const toArticle = (row) => ({
+  title: row.title,
+  description: row.description,
+  content: row.content,
+  url: row.url,
+  image: row.image || "",
+  publishedAt: row.publishedAt.toISOString(),
+  source: { name: row.sourceName || "", url: row.sourceUrl || "" },
+});
+
+const toRow = (article, queryKey, position, fetchedAt) => {
+  const publishedAt = new Date(article?.publishedAt);
+  if (typeof article?.url !== "string" || !article.url || typeof article.title !== "string") return null;
+  return {
+    queryKey,
+    position,
+    url: article.url,
+    title: article.title,
+    description: article.description || "",
+    content: article.content || "",
+    image: article.image || null,
+    sourceName: article.source?.name || null,
+    sourceUrl: article.source?.url || null,
+    publishedAt: Number.isNaN(publishedAt.getTime()) ? fetchedAt : publishedAt,
+    fetchedAt,
+  };
+};
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -23,25 +51,26 @@ export default async function handler(req, res) {
   const requestedMax = Number.parseInt(firstValue(query.max) || "20", 10);
   params.set("max", String(Math.max(1, Math.min(10, Number.isNaN(requestedMax) ? 10 : requestedMax))));
   params.sort();
-  const key = `${endpoint}?${params}`;
+  const queryKey = `${endpoint}?${params}`;
 
-  let cached = null;
+  let cached = [];
   try {
-    cached = await prisma.newsCache.findUnique({ where: { key } });
+    cached = await prisma.news.findMany({ where: { queryKey }, orderBy: { position: "asc" } });
   } catch (error) {
-    console.error("news cache read failed", error);
+    console.error("news read failed", error);
   }
 
-  const age = cached ? Date.now() - cached.fetchedAt.getTime() : Infinity;
-  if (cached && age < REFRESH_MS) {
+  const cachedAt = cached[0]?.fetchedAt;
+  const age = cachedAt ? Date.now() - cachedAt.getTime() : Infinity;
+  if (cachedAt && age < REFRESH_MS) {
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    return res.status(200).json({ articles: cached.articles, fetchedAt: cached.fetchedAt });
+    return res.status(200).json({ articles: cached.map(toArticle), fetchedAt: cachedAt });
   }
 
   const serveStale = (status, message) => {
-    if (cached) {
+    if (cachedAt) {
       res.setHeader("Cache-Control", "public, s-maxage=60");
-      return res.status(200).json({ articles: cached.articles, fetchedAt: cached.fetchedAt, stale: true });
+      return res.status(200).json({ articles: cached.map(toArticle), fetchedAt: cachedAt, stale: true });
     }
     res.setHeader("Cache-Control", "no-store");
     return res.status(status).json({ message });
@@ -63,17 +92,20 @@ export default async function handler(req, res) {
     const data = await response.json();
     const articles = Array.isArray(data.articles) ? data.articles : [];
     const fetchedAt = new Date();
+    const seen = new Set();
+    const rows = articles
+      .map((article, index) => toRow(article, queryKey, index, fetchedAt))
+      .filter((row) => row && !seen.has(row.url) && seen.add(row.url));
     try {
-      await prisma.newsCache.upsert({
-        where: { key },
-        create: { key, articles, fetchedAt },
-        update: { articles, fetchedAt },
-      });
+      await prisma.$transaction([
+        prisma.news.deleteMany({ where: { queryKey } }),
+        prisma.news.createMany({ data: rows }),
+      ]);
     } catch (error) {
-      console.error("news cache write failed", error);
+      console.error("news write failed", error);
     }
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    return res.status(200).json({ articles, fetchedAt });
+    return res.status(200).json({ articles: rows.map(toArticle), fetchedAt });
   } catch {
     return serveStale(502, "News provider is unavailable.");
   }

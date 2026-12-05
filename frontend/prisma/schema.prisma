@@ -26,9 +26,24 @@ model Post {
   @@index([published, publishedAt])
 }
 
-// GNews responses, refreshed when older than 30 minutes.
-model NewsCache {
-  key       String   @id
-  articles  Json
-  fetchedAt DateTime @default(now())
+// External articles fetched from GNews, one row per article per query.
+// Rows for a query are replaced when older than 30 minutes.
+model News {
+  id          String   @id @default(cuid())
+  // "<endpoint>?<sorted params>" of the GNews request that produced this row.
+  queryKey    String
+  // Order of the article in the GNews response.
+  position    Int
+  url         String
+  title       String
+  description String   @default("")
+  content     String   @default("")
+  image       String?
+  sourceName  String?
+  sourceUrl   String?
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+
+  @@unique([queryKey, url])
+  @@index([queryKey, position])
 }
