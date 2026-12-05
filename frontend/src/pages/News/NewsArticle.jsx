@@ -38,7 +38,16 @@ export default function NewsArticle() {
               <h1 className="mt-3 mb-8 text-3xl md:text-5xl font-bold">{article.title}</h1>
               {article.image && <img src={article.image} alt={article.title || ""} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/bgn.jpg"; }} className="w-full max-h-[480px] object-cover rounded-2xl mb-8" />}
               {article.description && <p className="text-xl text-gray-300 mb-6">{article.description}</p>}
-              <div className="text-gray-200 leading-8 whitespace-pre-wrap">{article.content || article.description}</div>
+              <div className="article-content text-gray-200 leading-8" dangerouslySetInnerHTML={{ __html: article.content || article.description || "" }} />
+              {article.media?.length > 0 && (
+                <div className="mt-8 space-y-6">
+                  {article.media.map((item) => item.type === "video"
+                    ? <video key={item.url} src={item.url} controls className="w-full rounded-2xl bg-black" />
+                    : item.type === "audio"
+                      ? <audio key={item.url} src={item.url} controls className="w-full" />
+                      : <img key={item.url} src={item.url} alt={item.name || ""} loading="lazy" className="w-full rounded-2xl" />)}
+                </div>
+              )}
             </>
           ) : (
             <div className="py-24 text-center">

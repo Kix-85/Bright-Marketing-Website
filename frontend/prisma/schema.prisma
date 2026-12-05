@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Articles written in the admin dashboard.
+model Post {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  // Sanitized HTML produced by the rich-text editor.
+  content     String   @default("")
+  coverImage  String?
+  // [{ "type": "image" | "video" | "audio", "url": "...", "name": "..." }]
+  media       Json     @default("[]")
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+// GNews responses, refreshed when older than 30 minutes.
+model NewsCache {
+  key       String   @id
+  articles  Json
+  fetchedAt DateTime @default(now())
+}

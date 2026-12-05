@@ -14,11 +14,15 @@ const News = lazy(() => import("@/pages/News/News"));
 const NewsArticle = lazy(() => import("@/pages/News/NewsArticle"));
 const Projects = lazy(() => import("@/pages/Projects/Project"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
+const AdminLogin = lazy(() => import("@/pages/Admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("@/pages/Admin/AdminDashboard"));
 export default function AppRoutes() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <ScrollToTop />
       <Routes>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminDashboard />} />
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
